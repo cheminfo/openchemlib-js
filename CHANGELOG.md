@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.27.0](https://github.com/cheminfo/openchemlib-js/compare/v9.26.0...v9.27.0) (2026-12-01)
+
+
+### Features
+
+* expose reaction autoMap ([bed6742](https://github.com/cheminfo/openchemlib-js/commit/bed6742a45061b610634e820e52b486b5bb2c301))
+
 ## [9.26.0](https://github.com/cheminfo/openchemlib-js/compare/v9.25.2...v9.26.0) (2026-11-11)
 
 
