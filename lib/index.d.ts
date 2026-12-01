@@ -3374,6 +3374,17 @@ export declare class Reaction {
   getReactionCenterMapNos(): boolean[];
 
   /**
+   * Maps the reaction with the rule-enhanced reaction mapper the editor uses:
+   * each reactant atom the mapper can follow gets the same mapping number as
+   * the product atom it becomes. Atoms already mapped manually are kept as
+   * seeds and stay manual, though their numbers may change; the numbers the
+   * mapper adds are flagged as automatic (see `Molecule.isAutoMappedAtom`).
+   * Explicit hydrogens are moved to the end of each molecule, which can change
+   * atom indexes.
+   */
+  autoMap(): void;
+
+  /**
    * Merges all reactants into one `Molecule` and all products into another and
    * creates a new `Reaction` object from those.
    */

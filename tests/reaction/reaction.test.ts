@@ -305,4 +305,30 @@ M  END
 
     expect(reaction.toRxnV3()).toMatchSnapshot();
   });
+
+  it('autoMap follows the hydroxyl of an acid into the water of an esterification', () => {
+    const reaction = Reaction.fromSmiles('CC(=O)O.OCC>>CC(=O)OCC.O');
+    reaction.autoMap();
+
+    expect(reaction.toSmiles()).toBe(
+      '[CH3:1][CH2:2][OH:3].[CH3:4][C:5]([OH:7])=[O:6]>>[CH3:1][CH2:2][O:3][C:5]([CH3:4])=[O:6].[OH2:7]',
+    );
+  });
+
+  it('autoMap keeps the atoms mapped by hand as manual seeds', () => {
+    const reaction = Reaction.fromSmiles('C[OH:1]>>C=[O:1]');
+    reaction.autoMap();
+    const reactant = reaction.getReactant(0);
+    const product = reaction.getProduct(0);
+
+    expect(reaction.toSmiles()).toBe('[CH3:2][OH:1]>>[CH2:2]=[O:1]');
+    expect([
+      reactant.isAutoMappedAtom(0),
+      reactant.isAutoMappedAtom(1),
+    ]).toStrictEqual([true, false]);
+    expect([
+      product.isAutoMappedAtom(0),
+      product.isAutoMappedAtom(1),
+    ]).toStrictEqual([true, false]);
+  });
 });

@@ -3,6 +3,7 @@ package com.actelion.research.gwt.js.api;
 import com.actelion.research.chem.*;
 import com.actelion.research.chem.io.*;
 import com.actelion.research.chem.reaction.*;
+import com.actelion.research.chem.reaction.mapping.ChemicalRuleEnhancedReactionMapper;
 import jsinterop.annotations.*;
 
 @JsType(name = "Reaction")
@@ -174,6 +175,10 @@ public class JSReaction {
 
   public boolean[] getReactionCenterMapNos() {
     return oclReaction.getReactionCenterMapNos();
+  }
+
+  public void autoMap() {
+    new ChemicalRuleEnhancedReactionMapper().map(oclReaction);
   }
 
   public JSReaction getMergedCopy() {
